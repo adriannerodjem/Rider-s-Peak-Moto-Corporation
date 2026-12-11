@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AlertCircle } from 'lucide-react'
+import { AlertCircle, ChevronDown } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../lib/api'
 import Button from '../components/ui/Button'
@@ -106,15 +106,21 @@ export default function Login() {
 
             <div className="space-y-2">
               <label className="field-label">Role</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="field-input"
-              >
-                <option value="staff">Staff</option>
-                <option value="admin">Admin</option>
-                <option value="dealer">Dealer</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  className="field-input pr-9"
+                >
+                  <option value="staff">Staff</option>
+                  <option value="admin">Admin</option>
+                  <option value="dealer">Dealer</option>
+                </select>
+                <ChevronDown
+                  size={16}
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#475569]"
+                />
+              </div>
             </div>
 
             {error ? (
