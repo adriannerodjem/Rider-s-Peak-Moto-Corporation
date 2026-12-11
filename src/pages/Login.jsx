@@ -49,7 +49,7 @@ export default function Login() {
             <img
               src="/peak-logo.png"
               alt="Rider's Peak"
-              className="h-[100px] w-auto rounded-[12px]"
+              className="h-[150px] w-auto rounded-[12px]"
             />
           </div>
           <p className="text-[12px] text-[#64748b]">
