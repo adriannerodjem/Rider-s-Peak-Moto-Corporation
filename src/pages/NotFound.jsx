@@ -10,7 +10,7 @@ export default function NotFound() {
       <PageHeader
         breadcrumbs={[{ label: 'Workspace' }, { label: 'Not found' }]}
         title="Page not found"
-        subtitle="The screen you are looking for is not part of this demo workspace."
+        subtitle="The screen you are looking for is not part of this workspace."
       />
       <Card className="mt-7 flex max-w-[560px] flex-col items-start gap-4 p-6">
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-paper text-[#8a94a0]">

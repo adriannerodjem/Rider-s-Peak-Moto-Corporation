@@ -6,6 +6,8 @@ import Button from '../components/ui/Button'
 import ProgressBar from '../components/ui/ProgressBar'
 import { DataTable, TBody, TD, TH, THead, TR } from '../components/ui/Table'
 import { SUCCESS_TARGETS } from '../data/seed'
+import { useDealer } from '../context/DealerContext'
+import { formatClock } from '../lib/storage'
 
 const MARGIN = [
   { branch: 'Bajada', value: 19.4, width: 64.7, accent: true },
@@ -38,6 +40,7 @@ function BarGroup({ rows }) {
 
 export default function Analytics() {
   const navigate = useNavigate()
+  const { savedAt } = useDealer()
 
   return (
     <div>
@@ -55,7 +58,11 @@ export default function Analytics() {
           sub="Bajada 82% · Matina 78% · Panabo 56%"
         />
         <StatCard label="Inventory record accuracy" value="92%" sub="12-month target: 97%" />
-        <StatCard label="Report freshness" value="10:42 AM" sub="Near real-time demo snapshot" />
+        <StatCard
+          label="Report freshness"
+          value={formatClock(savedAt)}
+          sub="Live workspace snapshot"
+        />
       </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-[1.88fr_1fr]">
@@ -91,7 +98,7 @@ export default function Analytics() {
             <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
               Gross margin by branch
             </h2>
-            <p className="mt-1 text-[10px] text-[#8a94a0]">Month to date · Demo data</p>
+            <p className="mt-1 text-[10px] text-[#8a94a0]">Month to date · Current workspace</p>
             <BarGroup rows={MARGIN} />
           </Card>
 

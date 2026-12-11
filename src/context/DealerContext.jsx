@@ -1,4 +1,11 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import {
   CUSTOMERS,
   INITIAL_ACTIVITIES,
@@ -8,17 +15,40 @@ import {
   UNITS,
 } from '../data/seed'
 import { todayTime } from '../lib/format'
+import { clearWorkspace, loadWorkspace, saveWorkspace } from '../lib/storage'
 
 const DealerContext = createContext(null)
 
+const arrayOr = (value, fallback) => (Array.isArray(value) ? value : fallback)
+
 export function DealerProvider({ children }) {
-  const [branch, setBranchState] = useState('All branches')
-  const [units, setUnits] = useState(UNITS)
-  const [reservations, setReservations] = useState([])
-  const [transfers, setTransfers] = useState([])
-  const [invoices, setInvoices] = useState(INVOICES)
-  const [activities, setActivities] = useState(INITIAL_ACTIVITIES)
+  // Load the last saved workspace once, before the first render.
+  const stored = useMemo(() => loadWorkspace(), [])
+  const snapshot = stored?.data || {}
+
+  const [branch, setBranchState] = useState(snapshot.branch || 'All branches')
+  const [units, setUnits] = useState(() => arrayOr(snapshot.units, UNITS))
+  const [reservations, setReservations] = useState(() => arrayOr(snapshot.reservations, []))
+  const [transfers, setTransfers] = useState(() => arrayOr(snapshot.transfers, []))
+  const [invoices, setInvoices] = useState(() => arrayOr(snapshot.invoices, INVOICES))
+  const [activities, setActivities] = useState(() =>
+    arrayOr(snapshot.activities, INITIAL_ACTIVITIES),
+  )
+  const [savedAt, setSavedAt] = useState(stored?.savedAt || null)
   const [toasts, setToasts] = useState([])
+
+  // Persist every meaningful change so a refresh picks up where the user left off.
+  useEffect(() => {
+    const nextSavedAt = saveWorkspace({
+      branch,
+      units,
+      reservations,
+      transfers,
+      invoices,
+      activities,
+    })
+    if (nextSavedAt) setSavedAt(nextSavedAt)
+  }, [branch, units, reservations, transfers, invoices, activities])
 
   const notify = useCallback((message, tone = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -34,7 +64,7 @@ export function DealerProvider({ children }) {
 
   const logActivity = useCallback((text) => {
     setActivities((current) => [
-      { time: todayTime(), text },
+      { time: todayTime(), at: new Date().toISOString(), text },
       ...current,
     ].slice(0, 40))
   }, [])
@@ -129,12 +159,22 @@ export function DealerProvider({ children }) {
 
   const markCustomerSms = useCallback(
     (customerId, value) => {
-      // Demo hook kept for the customer consent interaction.
       logActivity(`SMS consent updated for ${customerId} · ${value}`)
       notify('Customer consent preference updated')
     },
     [logActivity, notify],
   )
+
+  const resetWorkspace = useCallback(() => {
+    clearWorkspace()
+    setBranchState('All branches')
+    setUnits(UNITS)
+    setReservations([])
+    setTransfers([])
+    setInvoices(INVOICES)
+    setActivities(INITIAL_ACTIVITIES)
+    notify('Workspace reset to the default dataset', 'info')
+  }, [notify])
 
   const value = useMemo(
     () => ({
@@ -146,12 +186,14 @@ export function DealerProvider({ children }) {
       invoices,
       activities,
       toasts,
+      savedAt,
       notify,
       dismissToast,
       createReservation,
       createTransfer,
       recordPayment,
       markCustomerSms,
+      resetWorkspace,
       customers: CUSTOMERS,
       parts: PARTS,
       jobs: JOBS,
@@ -174,6 +216,8 @@ export function DealerProvider({ children }) {
       notify,
       recordPayment,
       reservations,
+      resetWorkspace,
+      savedAt,
       setBranch,
       toasts,
       transfers,

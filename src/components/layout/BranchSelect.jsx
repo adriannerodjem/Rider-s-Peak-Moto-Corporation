@@ -43,7 +43,7 @@ export default function BranchSelect({ compact = false }) {
         aria-expanded={open}
         className={classNames(
           'flex items-center justify-between gap-2 rounded-[5px] border border-line-strong bg-white text-left transition-colors hover:border-[#d5dce2] focus-visible:border-[#b9c4ce]',
-          compact ? 'h-8 min-w-[142px] px-2.5' : 'h-10 min-w-[180px] px-3',
+          compact ? 'h-8 min-w-[112px] px-2 sm:min-w-[132px]' : 'h-10 min-w-[180px] px-3',
         )}
       >
         <span
@@ -53,7 +53,10 @@ export default function BranchSelect({ compact = false }) {
           )}
         >
           {branch}
-          <span className="font-normal text-[#8a94a0]"> / {suffix}</span>
+          <span className={classNames('font-normal text-[#8a94a0]', compact && 'hidden')}>
+            {' '}
+            / {suffix}
+          </span>
         </span>
         <ChevronDown
           size={12}

@@ -8,6 +8,7 @@ import Button from '../components/ui/Button'
 import { DataTable, TBody, TD, TH, THead, TR } from '../components/ui/Table'
 import { SALES_BY_BRANCH } from '../data/seed'
 import { useDealer } from '../context/DealerContext'
+import { formatClock } from '../lib/storage'
 
 const SERIES = ['Bajada', 'Matina', 'Panabo']
 const BAR_COLORS = ['#d94b20', '#536a80', '#b8c8d5']
@@ -40,7 +41,7 @@ function SalesChart() {
         ))}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="relative h-[138px]">
+        <div className="relative h-[138px] overflow-hidden">
           {[300, 200, 100, 0].map((value) => (
             <div
               key={value}
@@ -50,12 +51,12 @@ function SalesChart() {
           ))}
           <div className="absolute inset-0 flex items-end justify-between gap-1 px-1">
             {SALES_BY_BRANCH.map((group) => (
-              <div key={group.day} className="flex h-full flex-1 items-end justify-center gap-[3.5px]">
+              <div key={group.day} className="flex h-full min-w-0 flex-1 items-end justify-center gap-[3.5px]">
                 {group.values.map((value, index) => (
                   <div
                     key={SERIES[index]}
                     title={`${SERIES[index]} · ₱${value}k`}
-                    className="w-[11px] rounded-t-[1px] transition-opacity hover:opacity-80 sm:w-[12px]"
+                    className="min-w-0 flex-1 max-w-[11px] rounded-t-[1px] transition-opacity hover:opacity-80 sm:max-w-[12px]"
                     style={{
                       height: `${(value / CHART_MAX) * 100}%`,
                       backgroundColor: BAR_COLORS[index],
@@ -79,7 +80,7 @@ function SalesChart() {
 }
 
 export default function Overview() {
-  const { setBranch } = useDealer()
+  const { setBranch, savedAt } = useDealer()
   const navigate = useNavigate()
 
   const openBranch = (branch) => {
@@ -215,7 +216,7 @@ export default function Overview() {
             </Link>
           </div>
           <p className="mt-auto border-t border-line pt-3 text-[8.5px] text-[#9aa4ae]">
-            All branches synced · Last updated 10:42 AM
+            All branches synced · Saved {formatClock(savedAt)}
           </p>
         </Card>
       </div>

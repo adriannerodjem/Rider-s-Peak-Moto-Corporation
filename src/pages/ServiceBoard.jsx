@@ -72,7 +72,7 @@ export default function ServiceBoard() {
           />
         </div>
         <p className="ml-auto hidden whitespace-nowrap text-[9px] text-[#8a94a0] lg:block">
-          Showing {filteredJobs.length} sample cards of 38 active jobs
+          Showing {filteredJobs.length} of 38 active jobs
         </p>
       </Toolbar>
 

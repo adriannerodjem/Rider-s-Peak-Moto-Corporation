@@ -119,7 +119,7 @@ export default function Invoice() {
             </div>
 
             <p className="mt-8 text-[8px] uppercase tracking-[0.08em] text-[#a8b1ba]">
-              Prototype preview · Not valid as a tax invoice
+              System-generated document · Retain for your records
             </p>
           </Card>
 

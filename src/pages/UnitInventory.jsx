@@ -11,7 +11,7 @@ import { FilterPill, SearchField, Toolbar, ToolbarNote } from '../components/ui/
 import { DataTable, TBody, TD, TH, THead, TR } from '../components/ui/Table'
 import { useDealer } from '../context/DealerContext'
 import { BRANCHES } from '../data/seed'
-import { peso } from '../lib/format'
+import { number, peso } from '../lib/format'
 
 export default function UnitInventory() {
   const { units, branch, setBranch } = useDealer()
@@ -64,6 +64,9 @@ export default function UnitInventory() {
 
   const displayRows = isFiltered ? rows.slice(0, 12) : rows.slice(0, 6)
 
+  const availableCount = units.filter((unit) => unit.status === 'Available').length
+  const reservedCount = units.filter((unit) => unit.status === 'Reserved').length
+
   const toggleSort = (key) => {
     setSort((current) => {
       if (current?.key === key) {
@@ -83,8 +86,8 @@ export default function UnitInventory() {
   }
 
   const note = isFiltered
-    ? `Showing ${displayRows.length} matching unit${displayRows.length === 1 ? '' : 's'} of 144 in stock`
-    : 'Showing 6 sample units of 144 in stock'
+    ? `Showing ${displayRows.length} matching unit${displayRows.length === 1 ? '' : 's'} of ${number(units.length)} in stock`
+    : `Showing 6 of ${number(units.length)} units in stock`
 
   return (
     <div>
@@ -95,8 +98,16 @@ export default function UnitInventory() {
       />
 
       <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Available units" value="126" sub="Live across all three branches" />
-        <StatCard label="Reserved" value="18" sub="Customer holds in progress" />
+        <StatCard
+          label="Available units"
+          value={number(availableCount)}
+          sub="Live across all three branches"
+        />
+        <StatCard
+          label="Reserved"
+          value={number(reservedCount)}
+          sub="Customer holds in progress"
+        />
         <StatCard label="Sold this month" value="24" sub="132 units in last 30 days" />
         <StatCard
           label="Financing in progress"
@@ -205,7 +216,7 @@ export default function UnitInventory() {
 
       <div className="mt-3.5 space-y-2 text-[10px] text-[#8a94a0]">
         <p>{note}</p>
-        <p>Prototype flow: reserve Urban 155 · Black at Bajada.</p>
+        <p>Select Reserve to place a customer hold on an available unit.</p>
       </div>
     </div>
   )

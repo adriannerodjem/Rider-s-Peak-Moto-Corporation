@@ -188,8 +188,8 @@ export default function PartsInventory() {
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <p className="text-[9.5px] text-[#8a94a0]">
           {healthOnly
-            ? `Showing ${rows.length} low-stock sample SKUs · Quantity on hand by branch`
-            : `Showing ${rows.length} sample SKUs · Quantity on hand by branch`}
+            ? `Showing ${rows.length} low-stock SKUs · Quantity on hand by branch`
+            : `Showing ${rows.length} SKUs · Quantity on hand by branch`}
         </p>
         <Button
           variant="secondary"

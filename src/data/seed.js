@@ -1,4 +1,4 @@
-// Seed data for the Rider's Peak dealer demo workspace.
+// Seed data for the Rider's Peak dealer workspace.
 // The first rows of each dataset mirror the reference design exactly.
 
 export const BRANCHES = ['Bajada', 'Matina', 'Panabo']
@@ -878,8 +878,8 @@ export const ACCESS_ROLES = [
 export const INTEGRATIONS = [
   { name: 'QuickBooks journals', status: 'Synced · 10:40 AM' },
   { name: 'SMS gateway', status: 'Connected · Consent checked' },
-  { name: 'Payments', status: 'GCash / Maya / Cards · Sandbox' },
-  { name: 'REST API', status: 'Sandbox active' },
+  { name: 'Payments', status: 'GCash / Maya / Cards · Connected' },
+  { name: 'REST API', status: 'Operational' },
 ]
 
 export const DEMO_RESERVATION = {

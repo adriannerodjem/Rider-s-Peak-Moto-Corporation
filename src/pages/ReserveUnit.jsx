@@ -190,7 +190,7 @@ export default function ReserveUnit() {
           </div>
         ))}
         <span className="ml-auto hidden text-[8.5px] text-[#9aa4ae] lg:block">
-          Guided demo · pre-filled example
+          Pre-filled example
         </span>
       </Card>
 
@@ -403,7 +403,7 @@ export default function ReserveUnit() {
         </div>
 
         <p className="mt-4 text-[9.5px] text-[#8a94a0]">
-          Review customer details before confirming this demo reservation.
+          Review customer details before confirming this reservation.
         </p>
       </form>
     </div>

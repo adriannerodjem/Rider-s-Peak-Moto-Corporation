@@ -106,7 +106,7 @@ export default function Customers() {
           onChange={setFilter}
           options={['All customers', 'Service due', 'SMS recorded', 'Not opted in']}
         />
-        <ToolbarNote>{customers.length} demo records</ToolbarNote>
+        <ToolbarNote>{customers.length} customer records</ToolbarNote>
       </Toolbar>
 
       <Card className="mt-3 overflow-hidden">

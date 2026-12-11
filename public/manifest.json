@@ -1,0 +1,82 @@
+{
+  "id": "/",
+  "name": "Rider's Peak · Dealer Management",
+  "short_name": "Rider's Peak",
+  "description": "A connected dealership management system for unit sales, parts, service, customers, and finance across Bajada, Matina and Panabo branches.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1324",
+  "theme_color": "#0b1324",
+  "dir": "ltr",
+  "lang": "en-PH",
+  "categories": ["business", "automotive", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/apple-icon-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-source.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop-overview.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Rider's Peak dashboard on desktop"
+    },
+    {
+      "src": "/screenshots/mobile-overview.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Rider's Peak dashboard on mobile"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Unit Inventory",
+      "short_name": "Units",
+      "description": "Browse and reserve available motorcycles",
+      "url": "/units",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Service Board",
+      "short_name": "Service",
+      "description": "View active job orders and service status",
+      "url": "/service",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Customers",
+      "short_name": "Customers",
+      "description": "Manage customer directory and profiles",
+      "url": "/customers",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

@@ -182,7 +182,7 @@ export default function CustomerProfile() {
       </div>
 
       <p className="mt-5 text-[9.5px] text-[#8a94a0]">
-        Personal data shown is fictional demo content. Access follows the user's assigned role.
+        Personal data access follows the user's assigned role and branch permissions.
       </p>
     </div>
   )

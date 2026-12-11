@@ -1,11 +1,11 @@
 import { classNames } from '../../lib/format'
 
 const tones = {
-  green: 'bg-green-soft text-[#34875f]',
-  orange: 'bg-accent-soft text-[#b5652f]',
-  blue: 'bg-blue-soft text-[#4b6885]',
-  neutral: 'bg-[#f0f3f6] text-[#65758a]',
-  dark: 'bg-ink text-white',
+  green: 'bg-green-soft border border-green-border text-[#15803d]',
+  orange: 'bg-orange-soft border border-accent-border text-accent-dark',
+  blue: 'bg-blue-soft border border-blue-soft/60 text-[#1d4ed8]',
+  neutral: 'bg-[#f1f5f9] border border-line-strong text-[#64748b]',
+  dark: 'bg-ink border border-ink text-white',
   outline: 'border border-line-strong bg-white text-muted',
 }
 
@@ -13,7 +13,7 @@ export default function Badge({ children, tone = 'green', className = '', dot = 
   return (
     <span
       className={classNames(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-2 py-[5px] text-[9.5px] font-medium leading-none',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[6px] px-2.5 py-[5px] text-[10px] font-semibold leading-none border',
         tones[tone],
         className,
       )}

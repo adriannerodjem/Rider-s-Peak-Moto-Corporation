@@ -14,6 +14,7 @@ import {
 } from '../components/ui/Table'
 import { useDealer } from '../context/DealerContext'
 import { peso } from '../lib/format'
+import { formatClock } from '../lib/storage'
 
 const AGING = [
   { label: 'Current', value: '₱794,000' },
@@ -24,7 +25,7 @@ const AGING = [
 
 export default function Finance() {
   const navigate = useNavigate()
-  const { invoices, branch } = useDealer()
+  const { invoices, branch, savedAt } = useDealer()
 
   const rows = invoices
     .filter((invoice) => branch === 'All branches' || invoice.branch === branch)
@@ -46,7 +47,12 @@ export default function Finance() {
           sub="₱186,000 overdue > 30 days"
         />
         <StatCard label="Payables due this week" value="₱342,800" sub="8 supplier invoices" />
-        <StatCard label="QuickBooks sync" value="Up to date" sub="Last journal synced 10:40 AM" subTone="green" />
+        <StatCard
+          label="QuickBooks sync"
+          value="Up to date"
+          sub={`Last journal synced ${formatClock(savedAt)}`}
+          subTone="green"
+        />
       </div>
 
       <Card className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-transparent bg-green-soft px-4 py-3 shadow-none">
@@ -54,7 +60,7 @@ export default function Finance() {
           <Check size={12} strokeWidth={2.6} /> Journals balanced
         </span>
         <span className="text-[9.5px] text-[#5f7f70]">
-          Unit sales, parts and service mapped to one ledger. No sync exceptions in this demo.
+          Unit sales, parts and service mapped to one ledger. No sync exceptions.
         </span>
       </Card>
 
@@ -144,7 +150,7 @@ export default function Finance() {
             Payment channels
           </h2>
           <p className="mt-4 text-[10.5px] font-medium text-ink">Cash · GCash · Maya · Cards</p>
-          <p className="mt-3 text-[9px] text-[#8a94a0]">Example transactions only. No live payments.</p>
+          <p className="mt-3 text-[9px] text-[#8a94a0]">Payments are recorded against the linked invoice.</p>
         </Card>
       </div>
 

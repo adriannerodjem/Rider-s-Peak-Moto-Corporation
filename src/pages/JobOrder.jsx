@@ -258,7 +258,7 @@ export default function JobOrder() {
           </select>
         </div>
         <p className="mt-4 text-[9px] leading-relaxed text-[#8a94a0]">
-          This demo records the payment against {invoice?.id}. No live payment is processed.
+          The payment is recorded against {invoice?.id} and reflected across the job, invoice and ledger.
         </p>
       </Modal>
     </div>

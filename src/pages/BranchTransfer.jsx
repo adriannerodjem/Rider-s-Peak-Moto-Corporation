@@ -154,7 +154,7 @@ export default function BranchTransfer() {
               Transfer details
             </h2>
             <p className="mt-1 text-[10px] text-[#8a94a0]">
-              Guided demo · pre-filled request for a low-stock part
+              Pre-filled with a low-stock part request
             </p>
 
             <div className="mt-5">

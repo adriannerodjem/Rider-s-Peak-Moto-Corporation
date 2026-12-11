@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import PageHeader from '../components/ui/PageHeader'
 import StatCard from '../components/ui/StatCard'
 import Card from '../components/ui/Card'
@@ -5,15 +6,34 @@ import Badge from '../components/ui/Badge'
 import { DataTable, TBody, TD, TH, THead, TR } from '../components/ui/Table'
 import { useDealer } from '../context/DealerContext'
 import { ACCESS_ROLES, INTEGRATIONS } from '../data/seed'
-
-const BACKUP_ROWS = [
-  { label: 'Last recovery point', value: 'Today, 10:30 AM' },
-  { label: 'RFP recovery targets', value: 'RPO 15 min · RTO 4 hr' },
-  { label: 'Uptime target', value: '99.5% · Philippine cloud region' },
-]
+import { formatClock } from '../lib/storage'
 
 export default function Administration() {
-  const { activities, notify } = useDealer()
+  const { activities, invoices, notify, resetWorkspace, savedAt, units } = useDealer()
+  const [confirmReset, setConfirmReset] = useState(false)
+
+  const backupRows = [
+    {
+      label: 'Last recovery point',
+      value: savedAt ? `Today, ${formatClock(savedAt)}` : 'Saving…',
+    },
+    { label: 'RFP recovery targets', value: 'RPO 15 min · RTO 4 hr' },
+    { label: 'Uptime target', value: '99.5% · Philippine cloud region' },
+    {
+      label: 'Workspace records',
+      value: `${units.length} units · ${invoices.length} invoices`,
+    },
+  ]
+
+  const handleReset = () => {
+    if (!confirmReset) {
+      setConfirmReset(true)
+      window.setTimeout(() => setConfirmReset(false), 4000)
+      return
+    }
+    setConfirmReset(false)
+    resetWorkspace()
+  }
 
   return (
     <div>
@@ -81,7 +101,7 @@ export default function Administration() {
               Backup &amp; continuity
             </h2>
             <div className="mt-5 space-y-4">
-              {BACKUP_ROWS.map((row) => (
+              {backupRows.map((row) => (
                 <div key={row.label} className="grid grid-cols-[150px_1fr] items-start gap-3">
                   <span className="text-[9.5px] text-[#8a94a0]">{row.label}</span>
                   <span className="text-[9.5px] font-medium text-ink">{row.value}</span>
@@ -97,13 +117,26 @@ export default function Administration() {
           <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
             Recent audit activity
           </h2>
-          <button
-            type="button"
-            onClick={() => notify('Audit trail is append-only · All activity is retained', 'info')}
-            className="text-[9px] font-medium text-[#3f8b66] transition-colors hover:text-[#2f7354]"
-          >
-            Append-only audit trail
-          </button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button
+              type="button"
+              onClick={handleReset}
+              className={
+                confirmReset
+                  ? 'text-[9px] font-semibold text-accent transition-colors hover:text-accent-dark'
+                  : 'text-[9px] font-medium text-[#8a94a0] transition-colors hover:text-[#4f5f6f]'
+              }
+            >
+              {confirmReset ? 'Confirm reset workspace' : 'Reset workspace'}
+            </button>
+            <button
+              type="button"
+              onClick={() => notify('Audit trail is append-only · All activity is retained', 'info')}
+              className="text-[9px] font-medium text-[#3f8b66] transition-colors hover:text-[#2f7354]"
+            >
+              Append-only audit trail
+            </button>
+          </div>
         </div>
         <div className="mt-4 space-y-2.5">
           {activities.slice(0, 2).map((activity, index) => (
