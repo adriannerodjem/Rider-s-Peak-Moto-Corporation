@@ -45,15 +45,14 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-[#f1f5f9] px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center mx-auto mb-4">
+          <div className="flex items-center justify-center mx-auto mt-10 mb-4">
             <img
               src="/peak-logo.png"
               alt="Rider's Peak"
               className="h-16 w-auto rounded-[12px]"
             />
           </div>
-          <h1 className="text-[26px] font-bold tracking-tight text-ink">Rider's Peak</h1>
-          <p className="mt-2 text-[12px] text-[#64748b]">
+          <p className="text-[12px] text-[#64748b]">
             Dealer Management System — Sign in
           </p>
         </div>
