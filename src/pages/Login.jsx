@@ -42,7 +42,7 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#6BA3BE] px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-[#0B1324] px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full">
         <div className="text-center mb-8 mt-10">
           <div className="flex items-center justify-center mx-auto mb-4">
@@ -52,7 +52,7 @@ export default function Login() {
               className="h-[150px] w-auto rounded-[12px]"
             />
           </div>
-          <p className="text-[15px] font-medium text-[#475569]">
+          <p className="text-[15px] font-medium text-[#cbd5e1]">
             Dealer Management System — Sign in
           </p>
         </div>
@@ -119,12 +119,12 @@ export default function Login() {
           </form>
         </Card>
 
-        <div className="mt-6 border-t border-white/40 pt-6">
-          <p className="text-[12.5px] text-[#123047] text-center">
+        <div className="mt-6 border-t border-white/20 pt-6">
+          <p className="text-[12.5px] text-[#cbd5e1] text-center">
             Don't have an account?{' '}
             <Link
               to="/register"
-              className="font-semibold text-[#0b2536] underline underline-offset-2 hover:text-white"
+              className="font-semibold text-white underline underline-offset-2 hover:text-[#6BA3BE]"
             >
               Register
             </Link>
