@@ -52,7 +52,7 @@ export default function Login() {
               className="h-[150px] w-auto rounded-[12px]"
             />
           </div>
-          <p className="text-[12px] text-[#64748b]">
+          <p className="text-[15px] font-medium text-[#475569]">
             Dealer Management System — Sign in
           </p>
         </div>
