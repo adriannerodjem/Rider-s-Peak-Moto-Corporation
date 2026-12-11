@@ -13,6 +13,7 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [role, setRole] = useState('staff')
   const [error, setError] = useState('')
+  const [forgotOpen, setForgotOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   const handleSubmit = async (event) => {
@@ -84,6 +85,24 @@ export default function Login() {
                 placeholder="Enter your password"
               />
             </div>
+
+            <div className="flex justify-end -mt-1">
+              <button
+                type="button"
+                onClick={() => setForgotOpen((v) => !v)}
+                className="text-[11px] font-semibold uppercase tracking-wide text-[#f97316] hover:text-[#ea580c]"
+              >
+                Forgot password?
+              </button>
+            </div>
+
+            {forgotOpen ? (
+              <div className="rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2">
+                <p className="text-[10.5px] text-[#334155] leading-relaxed">
+                  Contact your administrator to reset your password.
+                </p>
+              </div>
+            ) : null}
 
             <div className="space-y-2">
               <label className="field-label">Role</label>
