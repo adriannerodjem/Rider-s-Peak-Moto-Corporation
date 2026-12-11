@@ -44,14 +44,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#6BA3BE] px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center mx-auto mt-10 mb-4">
-            <img
-              src="/peak-logo.png"
-              alt="Rider's Peak"
-              className="h-[150px] w-auto rounded-[12px]"
-            />
-          </div>
+        <div className="text-center mb-8 mt-10">
           <p className="text-[15px] font-medium text-[#475569]">
             Dealer Management System — Sign in
           </p>
@@ -81,7 +74,7 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="field-input"
-                placeholder="••••••••"
+                placeholder="Enter your password"
               />
             </div>
 
@@ -93,7 +86,7 @@ export default function Login() {
                 className="field-input"
               >
                 <option value="staff">Staff</option>
-                <option value="admin">Administrator</option>
+                <option value="admin">Admin</option>
                 <option value="dealer">Dealer</option>
               </select>
             </div>
@@ -119,10 +112,13 @@ export default function Login() {
           </form>
         </Card>
 
-        <div className="mt-6 border-t border-line pt-6">
-          <p className="text-[11px] text-[#64748b] text-center">
+        <div className="mt-6 border-t border-white/40 pt-6">
+          <p className="text-[12.5px] text-[#123047] text-center">
             Don't have an account?{' '}
-            <Link to="/register" className="font-medium text-accent hover:text-accent-hover">
+            <Link
+              to="/register"
+              className="font-semibold text-[#0b2536] underline underline-offset-2 hover:text-white"
+            >
               Register
             </Link>
           </p>
