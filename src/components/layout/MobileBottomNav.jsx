@@ -17,7 +17,7 @@ export default function MobileBottomNav() {
     item.exact ? location.pathname === item.to : location.pathname.startsWith(item.to)
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-white/95 backdrop-blur-md flex items-center justify-around px-4 py-3 lg:hidden shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.06)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0B1324]/95 backdrop-blur-md flex items-center justify-around px-4 py-3 lg:hidden shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.3)]">
       {MOBILE_TABS.map((item) => {
         const Icon = item.icon
         const active = isActive(item)
@@ -27,13 +27,13 @@ export default function MobileBottomNav() {
             to={item.to}
             className={classNames(
               'flex flex-col items-center gap-1 text-[10px] font-medium transition-colors',
-              active ? 'text-accent-dark' : 'text-[#64748b]',
+              active ? 'text-[#67e8f9]' : 'text-[#94a3b8]',
             )}
             aria-current={active ? 'page' : undefined}
           >
             <Icon size={20} strokeWidth={2} className={classNames(
               'shrink-0 transition-colors',
-              active ? 'text-accent-dark' : 'text-[#94a3b8]',
+              active ? 'text-[#67e8f9]' : 'text-[#64748b]',
             )} />
             <span className="leading-none">{item.label}</span>
           </NavLink>

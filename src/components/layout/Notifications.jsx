@@ -57,7 +57,7 @@ export default function Notifications() {
           setOpen((current) => !current)
           if (!open) markSeen()
         }}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-[8px] text-[#64748b] transition-all hover:bg-[#f1f5f9] hover:text-accent-dark"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-[8px] text-[#cbd5e1] transition-all hover:bg-white/10 hover:text-white"
         aria-label={unread ? `Notifications · ${unread} new` : 'Notifications'}
         aria-expanded={open}
       >

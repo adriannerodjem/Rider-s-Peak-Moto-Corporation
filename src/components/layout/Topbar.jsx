@@ -19,21 +19,21 @@ export default function Topbar({ onMenu }) {
   const displayCompany = user?.businessName || USER.company
 
   return (
-    <header className="sticky top-0 z-30 flex h-[64px] items-center gap-2 border-b border-line bg-white px-3 sm:h-[72px] sm:gap-3 sm:px-6 lg:px-7 shadow-card">
+    <header className="sticky top-0 z-30 flex h-[64px] items-center gap-2 border-b border-white/10 bg-[#0B1324] px-3 sm:h-[72px] sm:gap-3 sm:px-6 lg:px-7 shadow-card">
       <button
         type="button"
         onClick={onMenu}
-        className="-ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] text-[#64748b] transition-colors hover:bg-[#f1f5f9] hover:text-ink lg:hidden"
+        className="-ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] text-[#cbd5e1] transition-colors hover:bg-white/10 hover:text-white lg:hidden"
         aria-label="Open navigation"
       >
         <Menu size={20} />
       </button>
 
       <div className="hidden min-w-0 sm:block">
-        <p className="truncate text-[11px] font-bold leading-tight text-ink sm:text-[12px]">
+        <p className="truncate text-[11px] font-bold leading-tight text-white sm:text-[12px]">
           {displayCompany}
         </p>
-        <p className="mt-1 text-[9px] leading-none text-[#64748b] sm:text-[10px]">
+        <p className="mt-1 text-[9px] leading-none text-[#94a3b8] sm:text-[10px]">
           {USER.location}
         </p>
       </div>
@@ -42,12 +42,12 @@ export default function Topbar({ onMenu }) {
         <button
           type="button"
           onClick={openCommand}
-          className="hidden items-center gap-2 rounded-[8px] border border-line-strong bg-[#f8fafc] px-3 py-1.5 text-[10px] font-semibold text-[#64748b] transition-all hover:border-[#cbd5e1] hover:text-accent-dark md:inline-flex"
+          className="hidden items-center gap-2 rounded-[8px] border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-[#cbd5e1] transition-all hover:border-white/30 hover:text-white md:inline-flex"
           aria-label="Search the workspace (Ctrl K)"
         >
           <Search size={13} />
           <span>Search</span>
-          <kbd className="rounded-[4px] border border-line bg-white px-1 py-0.5 text-[9px] font-medium text-[#94a3b8]">
+          <kbd className="rounded-[4px] border border-white/15 bg-white/10 px-1 py-0.5 text-[9px] font-medium text-[#cbd5e1]">
             Ctrl K
           </kbd>
         </button>
@@ -61,16 +61,16 @@ export default function Topbar({ onMenu }) {
           <BranchSelect compact />
         </div>
 
-        <div className="flex items-center gap-2 border-l border-line pl-3 sm:min-w-[150px] sm:pl-4">
+        <div className="flex items-center gap-2 border-l border-white/10 pl-3 sm:min-w-[150px] sm:pl-4">
           <div className="hidden min-w-0 sm:block">
-            <p className="truncate text-[11px] font-bold leading-tight text-ink">
+            <p className="truncate text-[11px] font-bold leading-tight text-white">
               {displayName}
             </p>
-            <p className="mt-1 text-[9.5px] leading-none text-[#64748b]">{displayRole}</p>
+            <p className="mt-1 text-[9.5px] leading-none text-[#94a3b8]">{displayRole}</p>
           </div>
           <div
             aria-hidden="true"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[9px] font-bold text-accent-dark sm:hidden"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-[9px] font-bold text-[#7dd3fc] sm:hidden"
           >
             {displayName
               .split(' ')
@@ -83,7 +83,7 @@ export default function Topbar({ onMenu }) {
             onClick={logout}
             aria-label="Sign out"
             title="Sign out"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-line text-[#64748b] transition-colors hover:border-[#fca5a5] hover:bg-[#fef2f2] hover:text-[#dc2626]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-white/15 text-[#cbd5e1] transition-colors hover:border-[#fca5a5] hover:bg-white/10 hover:text-[#fca5a5]"
           >
             <LogOut size={14} />
           </button>

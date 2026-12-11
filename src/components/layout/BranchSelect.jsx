@@ -42,25 +42,25 @@ export default function BranchSelect({ compact = false }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         className={classNames(
-          'flex items-center justify-between gap-2 rounded-[5px] border border-line-strong bg-white text-left transition-colors hover:border-[#d5dce2] focus-visible:border-[#b9c4ce]',
+          'flex items-center justify-between gap-2 rounded-[5px] border border-white/15 bg-white/5 text-left transition-colors hover:border-white/30 focus-visible:border-white/40',
           compact ? 'h-8 min-w-[112px] px-2 sm:min-w-[132px]' : 'h-10 min-w-[180px] px-3',
         )}
       >
         <span
           className={classNames(
-            'truncate font-medium text-ink',
+            'truncate font-medium text-white',
             compact ? 'text-[10px]' : 'text-[11px]',
           )}
         >
           {branch}
-          <span className={classNames('font-normal text-[#8a94a0]', compact && 'hidden')}>
+          <span className={classNames('font-normal text-[#94a3b8]', compact && 'hidden')}>
             {' '}
             / {suffix}
           </span>
         </span>
         <ChevronDown
           size={12}
-          className={classNames('shrink-0 text-[#8a94a0] transition-transform', open && 'rotate-180')}
+          className={classNames('shrink-0 text-[#94a3b8] transition-transform', open && 'rotate-180')}
         />
       </button>
 

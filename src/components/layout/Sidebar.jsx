@@ -64,7 +64,7 @@ export default function Sidebar({ open, onClose }) {
       />
       <aside
         className={classNames(
-          'fixed inset-y-0 left-0 z-50 flex w-[210px] flex-col bg-[var(--color-ink)] border-r border-[var(--color-line-strong)]/60 transition-transform duration-300 ease-out lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 flex w-[210px] flex-col bg-[#0B1324] border-r border-white/10 transition-transform duration-300 ease-out lg:translate-x-0',
           open ? 'translate-x-0 shadow-menu' : '-translate-x-full',
         )}
         aria-label="Primary navigation"
@@ -110,20 +110,20 @@ export default function Sidebar({ open, onClose }) {
                 className={classNames(
                   'group relative flex h-11 items-center gap-3 rounded-[9px] px-3.5 py-1.5 text-[12px] transition-all duration-200',
                   active
-                    ? 'bg-[var(--color-bg-soft)] border border-[var(--color-accent-border)] font-medium text-[var(--color-accent-dark)] shadow-[0_0_0_1px_rgba(23,36,47,0.28)]'
-                    : 'text-[var(--color-faint)] hover:bg-[var(--color-bg-soft)]/40 hover:text-[var(--color-accent)]',
+                    ? 'bg-white/10 border border-white/15 font-medium text-[#67e8f9] shadow-none'
+                    : 'text-[#94a3b8] hover:bg-white/5 hover:text-white',
                 )}
                 aria-current={active ? 'page' : undefined}
               >
                 {active ? (
-                  <span className="absolute inset-y-1 left-0 w-[2px] rounded-full bg-accent-dark" />
+                  <span className="absolute inset-y-1 left-0 w-[2px] rounded-full bg-[#67e8f9]" />
                 ) : null}
                 <Icon
                   size={17}
                   strokeWidth={1.8}
                   className={classNames(
                     'shrink-0 transition-colors',
-                    active ? 'text-accent-dark' : 'text-[var(--color-faint)] group-hover:text-[var(--color-accent)]',
+                    active ? 'text-[#67e8f9]' : 'text-[#64748b] group-hover:text-white',
                   )}
                 />
                 <span className="truncate">{item.label}</span>
